@@ -4,32 +4,22 @@
       ║              STOCHASTIX  —  HERO HEADER                 ║
       ╚══════════════════════════════════════════════════════════╝  -->
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0d0221,30:1a0533,60:2d1b69,85:4c1d95,100:7c3aed&height=260&section=header&text=STOCHASTIX&fontSize=72&fontColor=e9d5ff&fontAlignY=42&desc=Real-Time%20Financial%20Analytics%20%E2%80%94%20Crypto%20Streams%20%C2%B7%20ML%20Anomaly%20Detection%20%C2%B7%20Cloud%20Native&descAlignY=65&descSize=15&fontStyle=bold&animation=twinkling" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0d0221,30:1a0533,60:2d1b69,85:4c1d95,100:7c3aed&height=260&section=header&text=STOCHASTIX&fontSize=72&fontColor=e9d5ff&fontAlignY=42&desc=Real-Time%20Financial%20Analytics%20%E2%80%94%20Live%20Streams%20%C2%B7%20DuckDB%20%C2%B7%20SQL%20Intelligence&descAlignY=65&descSize=15&fontStyle=bold&animation=twinkling" width="100%"/>
 
 <br/>
 
 <!-- ── Core Stack Badges ── -->
-[![Python](https://img.shields.io/badge/Python_3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit_1.35-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![DuckDB](https://img.shields.io/badge/DuckDB-Local_Dev-FFC832?style=flat-square&logo=duckdb&logoColor=black)](https://duckdb.org)
-[![TimescaleDB](https://img.shields.io/badge/TimescaleDB-Production-336791?style=flat-square&logo=postgresql&logoColor=white)](https://www.timescale.com)
-[![Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)](https://kafka.apache.org)
-[![Redis](https://img.shields.io/badge/Redis_Streams-DC382D?style=flat-square&logo=redis&logoColor=white)](https://redis.io)
-
-<!-- ── Quality & Deployment Badges ── -->
-[![Tests](https://img.shields.io/badge/Tests-56_Passing-6d28d9?style=flat-square&logo=pytest&logoColor=white)](tests/)
-[![Docker](https://img.shields.io/badge/Docker_Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
-[![AWS](https://img.shields.io/badge/AWS_Fargate-FF9900?style=flat-square&logo=amazonaws&logoColor=white)](deploy/aws)
-[![GCP](https://img.shields.io/badge/GCP_Cloud_Run-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](deploy/gcp)
-[![Azure](https://img.shields.io/badge/Azure_Container_Apps-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](deploy/azure)
-[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-7c3aed?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit_Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://kalagipandya-stochastix-frontendapp-9bwmcv.streamlit.app)
+[![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![DuckDB](https://img.shields.io/badge/DuckDB-OLAP_Engine-FFC832?style=flat-square&logo=duckdb&logoColor=black)](https://duckdb.org)
+[![Plotly](https://img.shields.io/badge/Plotly-Interactive_Charts-3F4F75?style=flat-square&logo=plotly&logoColor=white)](https://plotly.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Tests](https://img.shields.io/badge/Tests-6_Passing-10B981?style=flat-square&logo=pytest&logoColor=white)](tests/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
 
 <br/>
 
-> 🌐 **Live Deployed App**: [https://kalagipandya-stochastix-frontendapp-9bwmcv.streamlit.app](https://kalagipandya-stochastix-frontendapp-9bwmcv.streamlit.app)
->
-> **Stochastix** streams live crypto ticks from Binance, runs a statistical + ML anomaly detection ensemble on every event, persists everything to a time-series database, and surfaces it all across **Streamlit dashboard pages** — structured the way a real production data pipeline would be.
+> **Stochastix** is an end-to-end real-time financial market analytics platform. It streams live cryptocurrency trades from public exchange feeds directly into an embedded **DuckDB** columnar database, automatically calculates statistical momentum indicators and volatility risk channels, and surfaces interactive analytical visualizations and SQL window functions through a modern dark-mode **Streamlit** console.
 
 <br/>
 
@@ -37,302 +27,265 @@
 
 ---
 
+## 📌 Problem Solved
+
+In traditional financial reporting, analytics teams rely on overnight **batch ETL jobs**. Data analysts often query databases that are 12 to 24 hours stale, making it impossible to detect sudden market flash crashes, volume anomalies, or moving average trend shifts as they happen.
+
+**Stochastix eliminates the batch bottleneck:**
+- **Zero-Latency Ingestion**: Ingests live tick-by-tick trades over WebSockets into local storage.
+- **Embedded Columnar Analytics**: Uses **DuckDB** as an in-process OLAP engine, executing analytical SQL aggregations across 50,000+ ticks in milliseconds without database server overhead.
+- **Practical Statistical Profiling**: Replaces unpredictable black-box ML models with transparent, battle-tested statistical indicators (Bollinger Bands $\pm 2\sigma$, Z-Scores, and Moving Average Crossovers) that any data analyst can easily explain during placement interviews.
+
+---
+
 ## ⚡ Quick Start
 
+### 1. Clone & Install Dependencies
+
 ```bash
-git clone https://github.com/<you>/Stochastix.git
-cd Stochastix
+git clone https://github.com/KalagiPandya/stochastix.git
+cd stochastix
 
-python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements-core.txt              # lean build — no Prophet / LSTM
+# Create and activate virtual environment
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# Linux/macOS:
+# source venv/bin/activate
 
-streamlit run app.py
-# → http://localhost:8501   |   No .env needed   |   Runs on DuckDB out of the box
-```
-
-Full ML stack (Prophet + LSTM Autoencoder):
-```bash
+# Install dependencies
 pip install -r requirements.txt
 ```
 
----
-
-## 🏗️ Architecture
-
-```
-Binance WebSocket  ──►  services/stream.py            ← live tick ingestion + ring buffer
-                              │
-               ┌──────────────┼───────────────────────┐
-               ▼              ▼                       ▼
-    services/analytics.py   services/ml_anomaly.py   services/streaming_backbone.py
-    SMA · EMA · Bollinger    Isolation Forest          Kafka  or  Redis Streams
-    Z-score · ROC            Prophet · LSTM            (every tick published to topics)
-               │
-               ▼
-          pipeline/                                   ← DuckDB  or  PostgreSQL/TimescaleDB
-               │
-               └──►  auth/security.py                ← JWT + bcrypt + RBAC
-```
-
----
-
-## ✨ Feature Highlights
-
-| Category | What's Inside |
-|---|---|
-| 📡 **Live Ingestion** | Binance `@trade` WebSocket with REST fallback and auto-reconnect |
-| 📊 **Statistics** | Rolling SMA, EMA, Bollinger Bands, Z-score, Rate-of-Change |
-| 🤖 **ML Ensemble** | Isolation Forest + Prophet forecast bands + LSTM Autoencoder — majority-vote verdict |
-| 🗄️ **Dual Database** | DuckDB for zero-config local dev; PostgreSQL + TimescaleDB for production (one env var to switch) |
-| 🔀 **Message Streaming** | Apache Kafka or Redis Streams backbone; ticks, metrics, and anomaly events each get their own topic |
-| 🔐 **Auth & RBAC** | JWT access tokens, bcrypt password hashing, `admin / analyst / viewer` role gates on every page |
-| 📈 **12 Dashboard Pages** | OHLC candles, KPI cards, SQL analytics, forecasting, Power BI export, and more |
-| 📤 **Reporting** | CSV and Excel export; Power BI-ready data pack with three relational sheets |
-| 🐳 **Docker** | Multi-stage build; Compose profiles for Postgres, Redis, and Kafka |
-| ☁️ **Cloud** | AWS ECS Fargate (+ Terraform), GCP Cloud Run, Azure Container Apps — same image, same env vars |
-| 🧪 **Tests** | 56 pytest tests across analytics, ML, streaming, and auth |
-
----
-
-## 📊 Dashboard Pages
-
-| # | Page | Role | Description |
-|---|---|---|---|
-| 🏠 | **Home** | viewer | Live ticker tape, SMA/EMA price overlay, anomaly alert banner |
-| 1 | **Volatility** | viewer | Bollinger Bands, rolling volatility, market-regime classifier |
-| 2 | **Anomaly** | viewer | Z-score series, threshold bands, anomaly event log |
-| 3 | **Comparison** | viewer | Normalised % performance across BTC/ETH/SOL, OHLC candlesticks, metrics table |
-| 4 | **Data Explorer** | viewer | Browse and export raw ticks, computed metrics, and candles |
-| 5 | **Login** | public | Sign in, register, JWT token viewer, RBAC capability matrix |
-| 6 | **ML Anomaly** | analyst+ | Isolation Forest, Prophet, and LSTM scores with majority-vote ensemble |
-| 7 | **KPI Dashboard** | viewer | Executive KPI cards, anomaly-rate gauge, price distribution chart |
-| 8 | **SQL Analytics** | viewer | 6 advanced queries — window functions, CTEs, rankings, moving averages |
-| 9 | **Export Reports** | viewer | Download market data and analytics as CSV or Excel |
-| 10 | **Forecasting** | viewer | Linear regression + EMA forecast with confidence bands |
-| 11 | **Power BI Connector** | viewer | Dashboard previews and Power BI-ready data export pack |
-
----
-
-## ⚙️ Configuration
-
-All enterprise features are opt-in via `.env`. The app runs without any of these set.
-
-**PostgreSQL + TimescaleDB**
-```bash
-DB_BACKEND=postgres
-POSTGRES_HOST=localhost
-POSTGRES_DB=stochastix
-POSTGRES_USER=stochastix
-POSTGRES_PASSWORD=change-me
-POSTGRES_RETENTION_DAYS=30
-```
-
-**Kafka or Redis Streams**
-```bash
-# Kafka
-STREAM_BACKEND=kafka
-KAFKA_BOOTSTRAP_SERVERS=localhost:9092
-
-# Redis
-STREAM_BACKEND=redis
-REDIS_URL=redis://localhost:6379/0
-```
-
-**Authentication**
-```bash
-JWT_SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
-DEFAULT_ADMIN_USER=admin
-DEFAULT_ADMIN_PASSWORD=change-me
-```
-
-**RBAC Roles**
-
-| Role | Access |
-|---|---|
-| `viewer` | All read-only dashboards |
-| `analyst` | + ML Anomaly page, full data export |
-| `admin` | + user management, full configuration |
-
----
-
-## 🐳 Docker
+### 2. Launch the Application
 
 ```bash
-# Default — DuckDB, no extras
-docker compose up --build
+python -m streamlit run frontend/app.py
+```
 
-# With TimescaleDB + Redis
-docker compose --profile postgres --profile redis up --build
+👉 Open browser at: **`http://localhost:8501`**  
+*(The application automatically seeds the DuckDB database with real trade history and connects to live WebSocket feeds).*
 
-# With TimescaleDB + Kafka
-docker compose --profile postgres --profile kafka up --build
+---
+
+## 🏗️ System Architecture & Data Flow
+
+```text
+┌────────────────────────────────┐        ┌───────────────────────────────────┐
+│ Coinbase Exchange WebSocket    │  -OR-  │ Market Simulator (Fallback Engine)│
+│ (wss://ws-feed.exchange...)    │        │ (Offline Synthetic Generator)     │
+└───────────────┬────────────────┘        └─────────────────┬─────────────────┘
+                │                                           │
+                └───────────────────┬───────────────────────┘
+                                    │ Real-Time JSON Trades
+                                    ▼
+                      ┌───────────────────────────┐
+                      │ pipeline/ingest.py        │
+                      │ (Auto-Reconnect & Buffer) │
+                      └─────────────┬─────────────┘
+                                    │ Clean Ticks (timestamp, symbol, price, volume)
+                                    ▼
+                      ┌───────────────────────────┐
+                      │ Embedded DuckDB           │
+                      │ (stochastix.db)           │
+                      │ • market_data             │
+                      │ • analytics_metrics       │
+                      │ • alerts                  │
+                      └─────────────┬─────────────┘
+                                    │ Vectorized SQL / Pandas
+                                    ▼
+                      ┌───────────────────────────┐
+                      │ pipeline/processor.py     │
+                      │ • Fast (7) & Slow (21) SMA│
+                      │ • Rolling Volatility (σ)  │
+                      │ • Dynamic Z-Score (±2.0σ) │
+                      │ • Bollinger Bands & VWAP  │
+                      └─────────────┬─────────────┘
+                                    │
+                                    ▼
+                      ┌───────────────────────────┐
+                      │ Streamlit Analytics App   │
+                      │ (http://localhost:8501)   │
+                      │ • Executive Console       │
+                      │ • 1. Market Dynamics      │
+                      │ • 2. Risk & Outliers      │
+                      │ • 3. SQL Intelligence     │
+                      │ • 4. Market Comparison    │
+                      └───────────────────────────┘
 ```
 
 ---
 
-## ☁️ Cloud Deployment
+## 📊 Streamlit Analytics Modules
 
-Same Docker image and env vars across all three providers.
+The user interface is designed with a high-contrast dark theme, pixel-perfect baseline card alignment, and collision-free Plotly charts across **4 core modules**:
 
-| Cloud | Service | IaC |
-|---|---|---|
-| **AWS** | ECS Fargate + ALB + RDS + ElastiCache | Terraform included — [`deploy/aws`](deploy/aws/README.md) |
-| **GCP** | Cloud Run + Cloud SQL + Memorystore | CLI guide — [`deploy/gcp`](deploy/gcp/README.md) |
-| **Azure** | Container Apps + Azure DB for PostgreSQL + Azure Cache | CLI guide — [`deploy/azure`](deploy/azure/README.md) |
+### 🏠 Executive Command Center (`frontend/app.py`)
+* **Real-Time KPI Cards**: Bitcoin (BTC-USD) price, Ethereum (ETH-USD) price, total DuckDB stored tick counter, and active statistical anomaly counter.
+* **Pipeline Health Badge**: Live visual indicator verifying active background streaming.
+* **Analytics Module Gateway**: Symmetrical, equal-height navigation cards directing users to each analytical view.
+* **Recent Execution Stream**: Live table showing the latest ticks committed to DuckDB.
+
+---
+
+### 📈 Module 01: Market Dynamics (`frontend/pages/1_Market_Dynamics.py`)
+* **Trend Momentum Signal**: Automatically compares Fast SMA (7) vs Slow SMA (21) to generate clear trend status badges:
+  - 🟢 **BULLISH** (Fast > Slow): Short-term buyers are driving price upward.
+  - 🔴 **BEARISH** (Fast < Slow): Short-term sellers are dominating the order flow.
+* **Dual-Axis Subplots**: Price trajectory with moving average overlays on top, alongside color-coded buy/sell volume bars and rolling average volume benchmarks below.
+* **Volume Surge Detector**: Instantly flags institutional trade bursts where volume exceeds $2\times$ the rolling average.
+
+---
+
+### ⚡ Module 02: Risk & Outlier Profiling (`frontend/pages/2_Risk_and_Outliers.py`)
+* **Bollinger Bands ($\pm 2\sigma$)**: Dynamically tracks the normal volatility price envelope (14-period SMA centerline with upper and lower bands).
+* **Statistical Anomaly Triggers**: Marks price outlier breach points with red diamond markers whenever a trade breaks outside the $2\sigma$ channel.
+* **Price Distribution Histogram**: Visualizes price frequency clustering to reveal price consolidation vs sudden breakouts.
+* **Plain-English Audit Log**: Explains why each anomaly was triggered (exact price, threshold breach, and standard deviation distance).
+
+---
+
+### 🔍 Module 03: SQL Intelligence Sandbox (`frontend/pages/3_SQL_Intelligence.py`)
+* **Interactive DuckDB Window Functions**:
+  1. **Rolling Moving Average (`AVG() OVER`)**: 10-trade moving average calculated over sliding window frames (`ROWS BETWEEN 9 PRECEDING AND CURRENT ROW`) without expensive self-joins.
+  2. **Tick-over-Tick Momentum (`LAG() OVER`)**: Calculates price deltas and percentage returns against immediately preceding trades using Common Table Expressions (CTEs).
+  3. **Trade Leaderboard (`DENSE_RANK() OVER`)**: Ranks the top 5 largest trades by volume partitioned across each asset.
+  4. **Time-Bucket Aggregation (`GROUP BY`)**: Aggregates tick streams into 1-minute OHLC summary records.
+* **Interactive Result Visualization**: Auto-renders interactive Plotly charts directly from SQL outputs.
+* **Custom SQL Sandbox**: Allows analysts to type and run arbitrary SQL queries live against the DuckDB database.
+
+---
+
+### ⚖️ Module 04: Market Comparison & Data Explorer (`frontend/pages/4_Market_Comparison.py`)
+* **Normalized % Performance**: Normalizes BTC-USD and ETH-USD prices to a **0% baseline**, allowing true apples-to-apples comparison of relative performance over any lookback window.
+* **Rolling Asset Correlation**: Computes Pearson correlation to determine whether assets are moving in sync (+1.0) or decoupling.
+* **Outperforming Asset Detector**: Highlights which asset is currently leading relative return.
+* **1-Click Direct Export**: Export live DuckDB tabular datasets directly to **CSV** or **Excel (.xlsx)** format.
+
+---
+
+## 💡 Practical Quantitative Metrics (Intuitive & Interview-Friendly)
+
+| Indicator | Formula / Logic | What It Means in Simple English |
+| :--- | :--- | :--- |
+| **Simple Moving Average (SMA)** | $\text{SMA}_n = \frac{1}{n} \sum_{i=1}^n P_i$ | Filters out random noise to reveal true trend direction. |
+| **Fast vs Slow SMA Crossover** | $\text{SMA}_7 \text{ vs } \text{SMA}_{21}$ | When Fast crosses above Slow, momentum is Bullish; when Fast drops below, momentum is Bearish. |
+| **Rolling Volatility ($\sigma$)** | Rolling Standard Deviation | Measures how violently prices are swinging. Higher $\sigma$ means higher risk. |
+| **Dynamic Z-Score** | $Z = \frac{\text{Price} - \text{Mean}}{\sigma}$ | Measures how many standard deviations the price is from average. $\|Z\| > 2.0$ represents a statistical anomaly. |
+| **Bollinger Bands** | $\text{SMA}_{14} \pm 2\sigma$ | ~95% of normal trades fall within this channel. Trades outside represent extreme price swings. |
+| **Volume Surge** | $\text{Volume} > 2 \times \text{Avg Volume}$ | Detects sudden institutional liquidity entering or exiting the market. |
+
+---
+
+## 🗄️ Database Architecture (DuckDB)
+
+DuckDB runs as an embedded **columnar OLAP database** inside the application, stored locally in [`stochastix.db`](file:///c:/Users/pandy/Desktop/DAIICT-PLACEMENT/Project/Stochastix/stochastix.db).
+
+```sql
+-- 1. Raw Market Ticks
+CREATE TABLE market_data (
+    timestamp TIMESTAMP,
+    symbol VARCHAR,
+    price DOUBLE,
+    volume DOUBLE
+);
+
+-- 2. Quantitative Analytics
+CREATE TABLE analytics_metrics (
+    timestamp TIMESTAMP,
+    symbol VARCHAR,
+    sma_14 DOUBLE,
+    volatility DOUBLE,
+    z_score DOUBLE,
+    is_anomaly BOOLEAN
+);
+
+-- 3. Risk & Outlier Alerts
+CREATE TABLE alerts (
+    timestamp TIMESTAMP,
+    symbol VARCHAR,
+    alert_type VARCHAR,
+    message VARCHAR,
+    severity VARCHAR
+);
+```
+
+### Why DuckDB over PostgreSQL / MySQL?
+1. **Columnar Storage**: Scanning 50,000 prices to compute an average only reads the `price` column from disk, delivering **50x–100x faster analytical execution**.
+2. **Zero-Copy Memory Handover**: DuckDB converts query results directly into Pandas DataFrames in memory in milliseconds via Apache Arrow.
+3. **Serverless & Embedded**: Runs natively inside Python without needing a separate database server daemon or port management.
+
+---
+
+## 🎯 ₹10 LPA+ Data Analyst Interview Talking Points
+
+### 1. "Can you walk me through your project architecture?"
+> *"I built **Stochastix**, a real-time financial market analytics platform. It streams high-frequency cryptocurrency trades (BTC-USD & ETH-USD) from the Coinbase WebSocket feed into an embedded **DuckDB** columnar database. An automated pipeline calculates moving average crossovers, rolling volatility, and statistical outlier alerts in real time. The front end is a dark-mode **Streamlit** dashboard featuring interactive Plotly charts, an analytical SQL sandbox with window functions, and direct CSV/Excel data export."*
+
+### 2. "Why choose DuckDB instead of traditional relational databases like MySQL?"
+> *"Traditional databases like MySQL are row-oriented (OLTP)—they store complete records together, which is ideal for transactional writes but inefficient for analytics. DuckDB is an in-process columnar database (OLAP). When running aggregations like rolling means or volume percentiles over 50,000 rows, DuckDB only reads the target numeric column from disk, yielding 50x faster analytical queries with zero database server overhead."*
+
+### 3. "How do you detect price anomalies without complex machine learning?"
+> *"I implemented a statistical **Z-score and Bollinger Band model** ($\pm 2\sigma$). In a normal distribution, ~95% of data points fall within 2 standard deviations of the moving average. When a trade price breaches $Z > 2.0$ alongside a volume surge ($>2\times$ average), it is statistically flagged as an outlier breach in real time without the latency or unpredictability of black-box ML models."*
+
+### 4. "What advanced SQL did you write in this project?"
+> *"I designed an interactive SQL intelligence sandbox on DuckDB showcasing production analytical SQL:*
+> - *Window aggregation using `AVG() OVER (ROWS BETWEEN 9 PRECEDING AND CURRENT ROW)` for sliding-window smoothing.*
+> - *Trade-over-trade return calculations using `LAG()` within Common Table Expressions (CTEs).*
+> - *Partitioned volume ranking using `DENSE_RANK() OVER (PARTITION BY symbol ORDER BY volume DESC)`.*
+> - *Time-bucket summarization using `date_trunc('minute', timestamp)`."*
+
+---
+
+## 🧪 Automated Testing
+
+All 6 automated unit tests validate database initialization, market simulation, rolling indicators, alert engine persistence, SQL window functions, and export schema integrity.
 
 ```bash
-# AWS one-liner
-cd deploy/aws/terraform
-terraform init && terraform apply \
-  -var="image_url=<ecr-uri>" \
-  -var="jwt_secret_key=$(python -c 'import secrets; print(secrets.token_hex(32))')"
+python -m pytest tests/ -v
+```
+
+```text
+============================= test session starts =============================
+tests/test_system.py::test_database_initialization PASSED                [ 16%]
+tests/test_system.py::test_market_simulator PASSED                       [ 33%]
+tests/test_system.py::test_processor_metrics PASSED                      [ 50%]
+tests/test_system.py::test_alerts_engine PASSED                          [ 66%]
+tests/test_system.py::test_sql_window_function PASSED                    [ 83%]
+tests/test_system.py::test_data_export_integrity PASSED                  [100%]
+============================== 6 passed in 2.05s ==============================
 ```
 
 ---
 
-## 🧠 Algorithms
+## 🗂️ Project Directory Structure
 
-| Algorithm | How It Works |
-|---|---|
-| **SMA / EMA** | Simple and exponential moving averages over configurable windows |
-| **Bollinger Bands** | SMA ± 2 standard deviations — squeeze/expansion regime detection |
-| **Rolling Z-score** | Statistical distance from the rolling mean, configurable threshold |
-| **Isolation Forest** | Unsupervised outlier detection on price, return, and volatility features |
-| **Prophet** | Forecast-band anomaly — flags prices outside the expected trend range |
-| **LSTM Autoencoder** | Reconstruction error on 20-tick sliding windows — high error signals anomaly |
-| **Majority-Vote Ensemble** | Final label is the majority verdict across all three ML models |
-
----
-
-## 🗄️ Database Schema
-
-Four tables — schema is identical across DuckDB and TimescaleDB:
-
-| Table | Contents |
-|---|---|
-| `market_data` | Raw ticks: symbol, price, volume, timestamp |
-| `analytics_metrics` | SMA, EMA, Z-score, anomaly flag, and ML score per tick |
-| `ohlc_candles` | 1-minute aggregated OHLC + volume |
-| `users` | Username, bcrypt hash, role, active flag |
-
-On TimescaleDB all three time-series tables are promoted to hypertables with automatic compression after one day and a configurable data-retention policy.
-
----
-
-## 📤 Power BI Setup
-
-1. Open the app → **Power BI Connector** page → download the **Full Power BI Pack (.xlsx)**
-2. Three sheets inside: `Fact_Prices`, `Dim_Analytics`, `Summary_KPI`
-3. In Power BI Desktop: **Get Data → Excel Workbook** → select all three sheets → Load
-4. Relate tables on `symbol` and `ts` in Model view
-
-Key DAX measures:
-```
-Avg Price     = AVERAGE(Fact_Prices[price])
-Anomaly Rate  = DIVIDE(COUNTROWS(FILTER(Dim_Analytics, Dim_Analytics[anomaly] = TRUE())), COUNTROWS(Dim_Analytics))
-Price Range   = MAX(Fact_Prices[price]) - MIN(Fact_Prices[price])
-Current Price = LASTNONBLANK(Fact_Prices[price], 1)
-```
-
----
-
-## 🧪 Tests
-
-```bash
-pytest tests/ -v
-```
-
-```
-tests/test_analytics.py              30 passed
-tests/test_auth.py                    9 passed
-tests/test_ml_anomaly.py             12 passed
-tests/test_streaming_backbone.py      5 passed
-──────────────────────────────────────────────
-56 passed in total
-```
-
----
-
-## 🗂️ Project Structure
-
-```
+```text
 Stochastix/
-├── app.py                          ← Home dashboard (entry point)
-├── pages/
-│   ├── 1_Volatility.py             ← Bollinger Bands, volatility regimes
-│   ├── 2_Anomaly.py                ← Z-score anomaly detection
-│   ├── 3_Comparison.py             ← Multi-asset OHLC comparison
-│   ├── 4_Data_Explorer.py          ← Browse and export raw data
-│   ├── 5_Login.py                  ← Auth, register, RBAC matrix
-│   ├── 6_ML_Anomaly.py             ← Isolation Forest, Prophet, LSTM  [analyst+]
-│   ├── 7_KPI_Dashboard.py          ← Business KPI metrics, anomaly gauge
-│   ├── 8_SQL_Analytics.py          ← Window functions, CTEs, rankings
-│   ├── 9_Export_Reports.py         ← CSV and Excel export
-│   ├── 10_Forecasting.py           ← Linear regression + EMA forecasts
-│   └── 11_PowerBI_Connector.py     ← Power BI dashboards and data export
-├── services/
-│   ├── analytics.py                ← SMA, EMA, volatility, Z-score, ROC
-│   ├── stream.py                   ← Binance WebSocket ingestion + buffer
-│   ├── streaming_backbone.py       ← Kafka / Redis Streams publisher
-│   └── ml_anomaly.py               ← ML ensemble (IF, Prophet, LSTM)
+├── frontend/
+│   ├── app.py                      ← Executive Command Center (Streamlit entry point)
+│   └── pages/
+│       ├── 1_Market_Dynamics.py    ← Fast/Slow SMA crossover & volume surge analysis
+│       ├── 2_Risk_and_Outliers.py  ← Bollinger Bands (±2σ), Z-Score outliers & audit log
+│       ├── 3_SQL_Intelligence.py   ← Interactive DuckDB Window Functions & SQL sandbox
+│       └── 4_Market_Comparison.py  ← Normalized % return, correlation & CSV/Excel export
 ├── pipeline/
-│   ├── __init__.py                 ← DB_BACKEND switcher
-│   ├── database.py                 ← DuckDB backend
-│   └── postgres_db.py              ← PostgreSQL + TimescaleDB backend
-├── auth/
-│   └── security.py                 ← JWT, bcrypt, RBAC, role guard
-├── deploy/
-│   ├── aws/                        ← ECS Fargate + Terraform
-│   ├── gcp/                        ← Cloud Run
-│   └── azure/                      ← Container Apps
-├── tests/                          ← 56 pytest tests
-├── .github/workflows/ci-cd.yml     ← lint → test → build → publish → deploy
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt                ← Full (all ML deps)
-├── requirements-core.txt           ← Lean (sklearn only)
-└── .env.example
+│   ├── ingest.py                   ← Coinbase WebSocket streaming ingest with auto-reconnect
+│   ├── simulator.py                ← Synthetic market tick generator (offline fallback)
+│   ├── database.py                 ← Thread-safe DuckDB singleton & schema management
+│   ├── processor.py                ← Vectorized SMA, volatility, and Z-score engine
+│   └── alerts.py                   ← Risk alert logging and retrieval
+├── tests/
+│   └── test_system.py              ← 6 automated pytest unit tests
+├── .streamlit/
+│   └── config.toml                 ← Streamlit dark-mode high-contrast theme configuration
+├── Dockerfile                      ← Container build definition
+├── docker-compose.yml              ← Multi-service container orchestration
+├── requirements.txt                ← Python production dependencies
+└── README.md                       ← Complete project documentation & interview guide
 ```
 
 ---
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Language | Python 3.11 |
-| Dashboard | Streamlit + Plotly |
-| Data Ingest | Binance WebSocket (`websocket-client`) + REST fallback |
-| Message Streaming | Apache Kafka · Redis Streams |
-| Database | DuckDB (dev) · PostgreSQL + TimescaleDB (prod) |
-| Analytics | NumPy · Pandas |
-| ML | scikit-learn · Prophet · PyTorch (LSTM) |
-| Auth | PyJWT · bcrypt |
-| Reporting | openpyxl · Power BI (CSV/Excel) |
-| Tests | pytest — 56 tests |
-| Containers | Docker multi-stage + Docker Compose |
-| Cloud | AWS ECS Fargate · GCP Cloud Run · Azure Container Apps |
-| IaC | Terraform (AWS) |
-| CI/CD | GitHub Actions → GHCR |
-
----
-
-## 🔮 Roadmap
-
-- [x] Business KPI Dashboard
-- [x] Advanced SQL Analytics with window functions
-- [x] CSV and Excel export
-- [x] Price forecasting with confidence bands
-- [x] Power BI connector and dashboard previews
-- [ ] Email / Slack alerts on anomaly events
-- [ ] Backtesting mode — replay historical ticks through the full pipeline
-- [ ] Strategy simulation — moving-average crossover signals
-- [ ] Grafana dashboard on TimescaleDB continuous aggregates
-- [ ] Kubernetes Helm chart
-
----
-
-
 
 <div align="center">
 
@@ -343,4 +296,3 @@ Stochastix/
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:9333ea,100:c084fc&height=180&section=footer&text=Built%20with%20%E2%9D%A4%EF%B8%8F%20by%20Stochastix&fontSize=22&fontColor=ffffff&fontAlignY=65&animation=twinkling" width="100%"/>
 
 </div>
-
