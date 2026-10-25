@@ -210,32 +210,6 @@ CREATE TABLE alerts (
 );
 ```
 
-### Why DuckDB over PostgreSQL / MySQL?
-1. **Columnar Storage**: Scanning 50,000 prices to compute an average only reads the `price` column from disk, delivering **50x–100x faster analytical execution**.
-2. **Zero-Copy Memory Handover**: DuckDB converts query results directly into Pandas DataFrames in memory in milliseconds via Apache Arrow.
-3. **Serverless & Embedded**: Runs natively inside Python without needing a separate database server daemon or port management.
-
----
-
-## 🎯 ₹10 LPA+ Data Analyst Interview Talking Points
-
-### 1. "Can you walk me through your project architecture?"
-> *"I built **Stochastix**, a real-time financial market analytics platform. It streams high-frequency cryptocurrency trades (BTC-USD & ETH-USD) from the Coinbase WebSocket feed into an embedded **DuckDB** columnar database. An automated pipeline calculates moving average crossovers, rolling volatility, and statistical outlier alerts in real time. The front end is a dark-mode **Streamlit** dashboard featuring interactive Plotly charts, an analytical SQL sandbox with window functions, and direct CSV/Excel data export."*
-
-### 2. "Why choose DuckDB instead of traditional relational databases like MySQL?"
-> *"Traditional databases like MySQL are row-oriented (OLTP)—they store complete records together, which is ideal for transactional writes but inefficient for analytics. DuckDB is an in-process columnar database (OLAP). When running aggregations like rolling means or volume percentiles over 50,000 rows, DuckDB only reads the target numeric column from disk, yielding 50x faster analytical queries with zero database server overhead."*
-
-### 3. "How do you detect price anomalies without complex machine learning?"
-> *"I implemented a statistical **Z-score and Bollinger Band model** ($\pm 2\sigma$). In a normal distribution, ~95% of data points fall within 2 standard deviations of the moving average. When a trade price breaches $Z > 2.0$ alongside a volume surge ($>2\times$ average), it is statistically flagged as an outlier breach in real time without the latency or unpredictability of black-box ML models."*
-
-### 4. "What advanced SQL did you write in this project?"
-> *"I designed an interactive SQL intelligence sandbox on DuckDB showcasing production analytical SQL:*
-> - *Window aggregation using `AVG() OVER (ROWS BETWEEN 9 PRECEDING AND CURRENT ROW)` for sliding-window smoothing.*
-> - *Trade-over-trade return calculations using `LAG()` within Common Table Expressions (CTEs).*
-> - *Partitioned volume ranking using `DENSE_RANK() OVER (PARTITION BY symbol ORDER BY volume DESC)`.*
-> - *Time-bucket summarization using `date_trunc('minute', timestamp)`."*
-
----
 
 ## 🧪 Automated Testing
 
